@@ -4,6 +4,15 @@ A browser extension that warns you when a web page looks like a phishing attempt
 
 I built PhishBlock after BIUST's Directorate of ICT issued a cybersecurity alert about a rise in phishing emails impersonating Office 365 services. The alert listed the warning signs: urgent requests, unfamiliar sender domains, links to non-Microsoft domains, and requests to re-enter credentials. PhishBlock checks for the same signs on the page itself, at the moment a user is about to enter their details.
 
+## Warnings in Chrome
+
+These screenshots show the extension running against two local pages from [test_environment](test_environment/). No credentials were entered. The score is a sum of rule weights, so it can exceed 100 and does not represent a probability.
+
+| [Form destination](test_environment/test_phish_form.html) | [Combined signals](test_environment/test_phish_full.html) |
+| --- | --- |
+| ![PhishBlock warning with a score of 70 and one indicator for the password form destination.](docs/screenshots/warning-form.png) | ![The warning lists urgent phrases, sign-in branding and an insecure form, with a score of 155 out of 100.](docs/screenshots/warning-full.png) |
+| The insecure form alone triggers a warning at 70 points. | Four urgency phrases, brand cues and the form bring the total to 155 points. |
+
 ## How it works
 
 PhishBlock is a Manifest V3 extension. It runs a content script on every page and a background service worker, and combines three kinds of checks into a risk score.
